@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETS DROUET – Construction & Gros Œuvre à Saint-Rémy-la-Vanne</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;padding:14px 36px;border-radius:8px;font-weight:700;font-size:1rem;transition:all .3s;cursor:pointer;border:none}
+.btn-primary{background:#b45309;color:#fff}
+.btn-primary:hover{background:#92400e;transform:translateY(-2px);box-shadow:0 8px 25px rgba(180,83,9,.35)}
+.btn-outline{background:transparent;color:#b45309;border:2px solid #b45309}
+.btn-outline:hover{background:#b45309;color:#fff}
+.btn-okane{background:#fff;color:#1a1a2e;border-radius:8px;padding:14px 36px;font-weight:700;display:inline-flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.btn-okane:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.15)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1c1917 0%,#292524 50%,#44403c 100%);color:#fff;padding:80px 0 100px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(180,83,9,.15) 0%,transparent 70%);border-radius:50%}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero h1{font-size:3rem;font-weight:800;line-height:1.15;margin-bottom:20px}
+.hero h1 span{color:#f59e0b}
+.hero p{font-size:1.15rem;opacity:.85;margin-bottom:32px;max-width:480px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.hero-visual{display:flex;justify-content:center;align-items:center}
+.hero-visual .badge{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:40px;text-align:center}
+.hero-visual .badge .icon{font-size:4rem;margin-bottom:16px}
+.hero-visual .badge strong{display:block;font-size:1.1rem;margin-bottom:8px}
+.hero-visual .badge span{font-size:.9rem;opacity:.7}
+
+/* STATS */
+.stats{background:#b45309;padding:50px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center;color:#fff}
+.stats-grid .num{font-size:2.5rem;font-weight:800;display:block}
+.stats-grid .label{font-size:.9rem;opacity:.9;text-transform:uppercase;letter-spacing:1px}
+
+/* SECTIONS */
+.section{padding:80px 0}
+.section-title{font-size:2rem;font-weight:800;text-align:center;margin-bottom:12px}
+.section-sub{text-align:center;color:#666;margin-bottom:48px;font-size:1.05rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+
+/* SERVICES */
+.services{background:#f8f9fa}
+.service-card{background:#fff;border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.service-card .icon{width:56px;height:56px;background:linear-gradient(135deg,#b45309,#92400e);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.service-card .icon svg{width:28px;height:28px;fill:#fff}
+.service-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
+.service-card p{color:#666;font-size:.95rem}
+
+/* ABOUT */
+.about-visual{background:linear-gradient(135deg,#1c1917,#44403c);border-radius:20px;padding:60px;color:#fff;text-align:center}
+.about-visual .icon{font-size:3rem;margin-bottom:16px}
+.about-visual p{opacity:.85;font-size:1.05rem}
+.about-text h3{font-size:1.8rem;font-weight:800;margin-bottom:20px}
+.about-text p{color:#555;margin-bottom:16px;font-size:1.02rem}
+.about-list{list-style:none;margin-top:20px}
+.about-list li{padding:8px 0;padding-left:28px;position:relative;color:#444}
+.about-list li::before{content:'✓';position:absolute;left:0;color:#b45309;font-weight:700}
+
+/* WHY */
+.why{background:#f8f9fa}
+.why-card{background:#fff;border-radius:16px;padding:32px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.why-card .icon{width:64px;height:64px;margin:0 auto 16px;background:linear-gradient(135deg,#b45309,#92400e);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.why-card .icon svg{width:30px;height:30px;fill:#fff}
+.why-card h4{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.why-card p{color:#666;font-size:.92rem}
+
+/* TESTIMONIAL */
+.testimonial{background:linear-gradient(135deg,#1c1917 0%,#292524 50%,#44403c 100%);color:#fff;text-align:center;padding:80px 0}
+.testimonial blockquote{font-size:1.4rem;font-style:italic;max-width:700px;margin:0 auto 24px;line-height:1.7;opacity:.95}
+.testimonial .author{font-size:1rem;opacity:.7}
+.testimonial .stars{color:#f59e0b;font-size:1.3rem;margin-bottom:16px}
+
+/* CTA */
+.cta{text-align:center;padding:80px 0}
+.cta h2{font-size:2rem;font-weight:800;margin-bottom:16px}
+.cta p{color:#666;margin-bottom:32px;font-size:1.05rem}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* OKANE CTA */
+.okane-cta{background:#1a1a2e;color:#fff;padding:60px 0;text-align:center}
+.okane-cta .okane-logo{height:48px;margin-bottom:20px}
+.okane-cta p{font-size:1.1rem;opacity:.8;margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto}
+
+/* FOOTER */
+.footer{background:#0f0f23;color:#888;padding:40px 0;text-align:center;font-size:.9rem}
+.footer a{color:#f59e0b}
+
+@media(max-width:768px){
+.hero-grid,.grid-2{grid-template-columns:1fr}
+.stats-grid{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:1fr}
+.hero h1{font-size:2.2rem}
+.hero{padding:60px 0 80px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Construction & gros œuvre depuis <span>150 ans</span></h1>
+        <p>ETS DROUET, entreprise familiale et indépendante près de Saint-Rémy-la-Vanne. Maçonnerie, charpente, couverture — nous bâtissons l'excellence.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary">Demander un devis</a>
+          <a href="#services" class="btn btn-outline">Nos savoir-faire</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="badge">
+          <div class="icon">🏗️</div>
+          <strong>Gros Œuvre & Charpente</strong>
+          <span>Saint-Rémy-la-Vanne (77)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div><span class="num">150</span><span class="label">Ans d'histoire</span></div>
+      <div><span class="num">100+</span><span class="label">Collaborateurs</span></div>
+      <div><span class="num">1000+</span><span class="label">Chantiers réalisés</span></div>
+      <div><span class="num">1</span><span class="label">Famille, 1 passion</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section" id="services">
+  <div class="wrap">
+    <div class="section-title">Nos Savoir-Faire</div>
+    <div class="section-sub">Un savoir-faire transmis de génération en génération</div>
+    <div class="grid-3">
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z"/></svg></div>
+        <h3>Maçonnerie & Gros Œuvre</h3>
+        <p>Fondations, élévations, dalles — nous réalisons le gros œuvre de vos projets neufs et en rénovation.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Béton armé</h3>
+        <p>Structures en béton armé, poutres, poteaux et planchers pour des constructions solides et durables.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg></div>
+        <h3>Charpente & Couverture</h3>
+        <p>Charpente traditionnelle ou industrielle, couverture et toiture — protection et esthétique de vos bâtiments.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg></div>
+        <h3>Toitures</h3>
+        <p>Installation et rénovation de toitures, zinguerie, étanchéité et isolation par l'extérieur.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+        <h3>Bâtiments préfabriqués</h3>
+        <p>Solutions de construction modulaire et préfabriquée pour des projets rapides et économiques.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div>
+        <h3>Transports & logistique</h3>
+        <p>Location de véhicules de transport pour acheminer matériaux et équipements sur vos chantiers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section">
+  <div class="wrap">
+    <div class="grid-2">
+      <div class="about-visual">
+        <div class="icon">🏛️</div>
+        <p>Entreprise familiale et indépendante depuis près de 150 ans, ETS DROUET perpétue un savoir-faire artisanal au service de la construction en Île-de-France et au-delà.</p>
+      </div>
+      <div class="about-text">
+        <h3>Pourquoi choisir ETS DROUET ?</h3>
+        <p>Forte d'une centaine de collaborateurs, ETS DROUET réalise des opérations de construction pour des clients exigeants : promoteurs, collectivités et particuliers.</p>
+        <p>Notre force ? Une expertise transmise de génération en génération, alliée à des méthodes modernes et un parc matériel performant.</p>
+        <ul class="about-list">
+          <li>150 ans d'histoire familiale</li>
+          <li>100+ collaborateurs qualifiés</li>
+          <li>Entreprise indépendante</li>
+          <li>Parc matériel moderne</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why section">
+  <div class="wrap">
+    <div class="section-title">Nos Engagements</div>
+    <div class="section-sub">L'excellence dans chaque geste, la fierté dans chaque chantier</div>
+    <div class="grid-3">
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+        <h4>Savoir-faire ancestral</h4>
+        <p>150 ans de transmission du métier, de père en fils, pour une qualité de construction inégalée.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div>
+        <h4>Délais respectés</h4>
+        <p>Organisation rigoureuse et équipe nombreuse pour tenir vos délais, même sur les plus gros chantiers.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div>
+        <h4>Indépendance & réactivité</h4>
+        <p>Entreprise familiale indépendante : décisions rapides, flexibilité et relation directe avec le dirigeant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="wrap">
+    <div class="stars">★★★★★</div>
+    <blockquote>"Un professionnalisme remarquable. ETS DROUET a livré notre bâtiment dans les délais, avec une qualité de finition exceptionnelle. Une entreprise de confiance."</blockquote>
+    <div class="author">— Maître d'ouvrage, Île-de-France</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2>Un projet de construction ?</h2>
+    <p>Contactez ETS DROUET pour étudier votre projet et obtenir un devis personnalisé</p>
+    <div class="cta-btns">
+      <a href="https://www.linkedin.com/company/drouet/" class="btn btn-primary">Demander un devis</a>
+      <a href="https://www.europages.fr/ETS-DROUET/FRA025140-00101.html" class="btn btn-outline">En savoir plus</a>
+    </div>
+  </div>
+</section>
+
+<!-- OKANE CTA -->
+<section class="okane-cta">
+  <div class="wrap">
+    <img src="https://okane.pro/wp-content/uploads/2026/05/Logo-Okane-blanc.png" alt="Okane" class="okane-logo">
+    <p>Cette maquette a été conçue pour booster votre visibilité en ligne. Découvrez comment Okane peut vous aider à développer votre activité.</p>
+    <a href="https://okane.pro" class="btn-okane" target="_blank" rel="noopener">
+      Découvrir Okane →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 ETS DROUET — Saint-Rémy-la-Vanne (77320)</p>
+  </div>
+</footer>
+
+</body>
+</html>
